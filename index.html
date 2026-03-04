@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Cricket Game</title>
+<style>
+body{
+    background:green;
+    text-align:center;
+    font-family:Arial;
+    color:white;
+}
+#ground{
+    position:relative;
+    width:800px;
+    height:300px;
+    background:#2e8b57;
+    margin:auto;
+    overflow:hidden;
+}
+#ball{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+    top:140px;
+    left:0px;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🏏 Cricket Game</h2>
+
+<div id="ground">
+    <div id="ball"></div>
+</div>
+
+<button onclick="hit()">HIT</button>
+
+<h3>
+Runs: <span id="runs">0</span> |
+Wickets: <span id="wickets">0</span>
+</h3>
+
+<script>
+var ball = document.getElementById("ball");
+var position = 0;
+var runs = 0;
+var wickets = 0;
+var interval;
+
+function moveBall(){
+    position = 0;
+    ball.style.left = "0px";
+
+    interval = setInterval(function(){
+        position += 5;
+        ball.style.left = position + "px";
+
+        if(position >= 780){
+            clearInterval(interval);
+            wickets++;
+            document.getElementById("wickets").innerHTML = wickets;
+            setTimeout(moveBall,1000);
+        }
+    },20);
+}
+
+function hit(){
+    if(position > 600 && position < 750){
+        clearInterval(interval);
+        var score = [1,2,4,6];
+        var random = score[Math.floor(Math.random()*4)];
+        runs += random;
+        document.getElementById("runs").innerHTML = runs;
+        alert("You scored " + random + " runs!");
+        setTimeout(moveBall,1000);
+    }
+}
+
+moveBall();
+</script>
+
+</body>
+</html>
